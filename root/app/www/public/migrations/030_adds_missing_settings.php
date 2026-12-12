@@ -47,7 +47,8 @@ foreach ($missingSettings as $name => $value) {
 if (!$error) {
     $sql = "UPDATE " . SETTINGS_TABLE . "
             SET value = '030'
-            WHERE name = 'migration'";
+            WHERE name = 'migration'
+              AND CAST(value AS UNSIGNED) < 30";
     $database->mysqli_query($sql);
 
     if ($migrationError = $database->mysqli_error()) {

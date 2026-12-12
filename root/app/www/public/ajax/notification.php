@@ -155,7 +155,7 @@ if ($_POST['m'] == 'openNotificationTriggers') {
                                 <?php
                                 switch ($platformParameterData['type']) {
                                     case 'text':
-                                        ?><input <?= $platformParameterData['required'] ? 'data-required="true"' : '' ?> type="text" id="notificationPlatformParameter-<?= $platformParameterField ?>" class="form-control" value="<?= $existingParameters[$platformParameterField] ?>"><?php
+                                        ?><input <?= $platformParameterData['required'] ? 'data-required="true"' : '' ?> type="text" id="notificationPlatformParameter-<?= $platformParameterField ?>" class="form-control" value="<?= $existingParameters[$platformParameterField] ?? '' ?>"><?php
                                                    break;
                                 }
                                 ?>

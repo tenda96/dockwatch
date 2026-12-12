@@ -110,7 +110,7 @@ jobs:
           Suggested checks:
           1. Compare upstream Telegram.php with our patched Telegram.php.
           2. Compare upstream Notifications.php with our patched Notifications.php.
-          3. Check whether upstream added a migration/config field for messageThreadId.
+          3. Check whether upstream exposes a configuration field for messageThreadId.
           4. If upstream has everything, remove the local patch and switch back to the official image.
           EOF
 
@@ -170,7 +170,7 @@ jobs:
           Files to check:
           - root/app/www/public/classes/traits/Notifications/Telegram.php
           - root/app/www/public/classes/Notifications.php
-          - root/app/www/public/migrations/030_telegram_thread_id.php
+          - root/app/www/public/classes/traits/Database/NotificationPlatform.php
 
           Action needed:
           1. Open the failed workflow run.

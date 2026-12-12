@@ -433,6 +433,14 @@ class Database
         }
         closedir($dir);
 
+        //-- OLDER FORK BUILDS COULD RECORD 030 WITHOUT APPLYING THE UPSTREAM SETTINGS MIGRATION
+        if ($currentMigration >= 30) {
+            $settings = $this->getSettings();
+            if (!isset($settings['securityEnabled'], $settings['securityScanHour'], $settings['securityScanLength'])) {
+                $neededMigrations[30] = '030_adds_missing_settings.php';
+            }
+        }
+
         if (!empty($neededMigrations)) {
             setFile(MIGRATION_FILE, ['started' => date('c')]);
 
